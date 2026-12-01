@@ -1,9 +1,13 @@
 # Advent of Code: don't commit puzzle inputs or puzzle text
 # https://adventofcode.com/about#faq_copying
+# 2024-2025 layout: <year>/inputs/{inputs,puzzles}/
 **/inputs/inputs/*
 **/inputs/puzzles/*
 !**/inputs/*/.gitkeep
 !**/inputs/*/.keep
+# 2026+ layout: <year>/{inputs,puzzles}/
+/*/inputs/*.input
+/*/puzzles/*.md
 *.input
 
 # Python

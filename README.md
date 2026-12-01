@@ -6,12 +6,14 @@ My solutions for the yearly [Advent of Code](https://adventofcode.com) event.
 
 ```
 <year>/
-├── inputs/
-│   ├── examples/   # example inputs from the puzzle text (committed)
-│   ├── inputs/     # personal puzzle inputs (gitignored)
-│   └── puzzles/    # puzzle descriptions (gitignored)
-└── <language>/     # solutions, one project per language
+├── examples/     # dayNN.example, from the puzzle text (committed)
+├── inputs/       # dayNN.input, personal puzzle inputs (gitignored)
+├── puzzles/      # dayNN.md, puzzle descriptions (gitignored)
+└── <language>/   # solutions, one project per language
 ```
+
+2024 and 2025 nest those three folders under `<year>/inputs/` instead, a
+leftover from the Rust template's `data/` dir.
 
 Puzzle inputs and puzzle text are **not** committed, per the
 [AoC FAQ](https://adventofcode.com/about#faq_copying). Drop them into the
@@ -24,6 +26,17 @@ gitignored folders locally.
 | 2026 | Zig                        | —                   |
 | 2025 | Python                     | Days 1–6            |
 | 2024 | Rust, Python, Go, OCaml    | Days 1–6 (partial)  |
+
+## Fetching puzzles
+
+```sh
+scripts/fetch.sh            # today's puzzle (input + description)
+scripts/fetch.sh 3 2025     # specific day / year
+scripts/fetch.sh -p         # refresh description only (e.g. after part 1, to get part 2)
+```
+
+Wraps [aoc-cli](https://github.com/scarvalhojr/aoc-cli). Needs your `session` cookie from
+adventofcode.com in `ADVENT_OF_CODE_SESSION` or `~/.adventofcode.session`.
 
 ## Running
 
