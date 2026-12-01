@@ -1,5 +1,3 @@
-from loguru import logger
-
 EXAMPLE_ANSWER = 3
 EXAMPLE_BONUS_ANSWER = 14
 
