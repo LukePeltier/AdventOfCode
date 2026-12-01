@@ -21,7 +21,7 @@ gitignored folders locally.
 
 | Year | Languages                  | Progress            |
 | ---- | -------------------------- | ------------------- |
-| 2026 | _TBD_                      | —                   |
+| 2026 | Zig                        | —                   |
 | 2025 | Python                     | Days 1–6            |
 | 2024 | Rust, Python, Go, OCaml    | Days 1–6 (partial)  |
 
