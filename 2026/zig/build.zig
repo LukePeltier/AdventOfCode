@@ -53,6 +53,11 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
+    // Make ../examples/day01.example available as @embedFile("day01_example")
+    exe.root_module.addAnonymousImport("day01_example", .{
+        .root_source_file = b.path("../examples/day01.example"),
+    });
+
     // This declares intent for the executable to be installed into the
     // install prefix when running `zig build` (i.e. when executing the default
     // step). By default the install prefix is `zig-out/` but can be overridden

@@ -1,0 +1,39 @@
+zig := "mise exec -- zig"
+quiet := "--summary none --error-style minimal"
+
+_default:
+    @just --list --unsorted
+
+# Run a day on the real input:   just r 1 / just r 1 2
+[no-exit-message]
+run day part="1":
+    @{{ zig }} build run {{ quiet }} -- {{ day }} {{ part }}
+
+# Run a day on the example input:   just e 1 / just e 1 2
+[no-exit-message]
+example day part="1":
+    @{{ zig }} build run {{ quiet }} -- {{ day }} {{ part }} -e
+
+# Optimized build (std.log.debug lines are compiled out)
+[no-exit-message]
+fast day part="1" *flags:
+    @{{ zig }} build run {{ quiet }} -Doptimize=ReleaseFast -- {{ day }} {{ part }} {{ flags }}
+
+# Run tests
+[no-exit-message]
+test:
+    @{{ zig }} build test --summary line --error-style minimal
+
+# Full zig build output, for when the build itself misbehaves
+[no-exit-message]
+debug day part="1" *flags:
+    {{ zig }} build run --summary all --error-style verbose -- {{ day }} {{ part }} {{ flags }}
+
+# Download a day's input + puzzle text (default: today)
+fetch day="":
+    @../../scripts/fetch.sh {{ day }}
+
+alias r := run
+alias e := example
+alias t := test
+alias f := fast
