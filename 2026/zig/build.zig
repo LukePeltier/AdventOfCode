@@ -57,6 +57,9 @@ pub fn build(b: *std.Build) void {
     exe.root_module.addAnonymousImport("day01_example", .{
         .root_source_file = b.path("../examples/day01.example"),
     });
+    exe.root_module.addAnonymousImport("day02_example", .{
+        .root_source_file = b.path("../examples/day02.example"),
+    });
 
     // This declares intent for the executable to be installed into the
     // install prefix when running `zig build` (i.e. when executing the default

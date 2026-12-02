@@ -1,5 +1,6 @@
 const std = @import("std");
 const day01 = @import("day01.zig");
+const day02 = @import("day02.zig");
 
 const usage =
     \\usage: zig build run -- <day> [part] [-e]
@@ -45,6 +46,11 @@ pub fn main(init: std.process.Init) !void {
             2 => try day01.part2(input, arena),
             else => fail("day {d} part {d} not solved yet", .{ d, part }),
         },
+        2 => switch (part) {
+            1 => try day02.part1(input, arena),
+            2 => try day02.part2(input, arena),
+            else => fail("day {d} part {d} not solved yet", .{ d, part }),
+        },
         else => fail("day {d} not solved yet", .{d}),
     };
 
@@ -58,4 +64,5 @@ fn fail(comptime fmt: []const u8, args: anytype) noreturn {
 
 test {
     _ = day01;
+    _ = day02;
 }
