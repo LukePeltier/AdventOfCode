@@ -63,5 +63,5 @@ pub fn part2(input: []const u8, gpa: std.mem.Allocator) !u64 {
 }
 
 test "day02 part1 example" {
-    try std.testing.expectEqual(16, try part1(@embedFile("day02_example"), std.testing.allocator));
+    try std.testing.expectEqual(16, try part2(@embedFile("day02_example"), std.testing.allocator));
 }

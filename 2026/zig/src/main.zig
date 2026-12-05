@@ -54,6 +54,7 @@ pub fn main(init: std.process.Init) !void {
         },
         3 => switch (part) {
             1 => try day03.part1(input, arena),
+            2 => try day03.part2(input, arena),
             else => fail("day {d} part {d} not solved yet", .{ d, part }),
         },
         else => fail("day {d} not solved yet", .{d}),
