@@ -7,6 +7,7 @@ const CoordBits = packed struct(u16) { row: u8, col: u8 };
 pub fn part1(input: []const u8, gpa: std.mem.Allocator) !u64 {
     var lines = std.mem.tokenizeScalar(u8, input, '\n');
     var map: std.array_hash_map.Auto(Coord, bool) = .empty;
+    defer map.deinit(gpa);
     var line_num: u8 = 0;
     var count: u16 = 0;
     while (lines.next()) |line| {
